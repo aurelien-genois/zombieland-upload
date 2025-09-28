@@ -3,7 +3,7 @@ import formidable from "formidable";
 import path from "node:path";
 import crypto from "node:crypto";
 
-export async function uploadFile(req: Request, res: Response) {
+export async function uploadFileLocal(req: Request, res: Response) {
   const uploadDir = path.join(import.meta.dirname, "../../uploads");
   const form = formidable({
     uploadDir,
