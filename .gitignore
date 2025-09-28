@@ -3,3 +3,7 @@ dist/
 .env
 
 /generated/prisma
+
+*.log
+
+uploads
