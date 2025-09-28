@@ -13,9 +13,9 @@ export async function uploadFile(req: Request, res: Response) {
       const currentDate = new Date();
       // Generate a unique filename based on the current date and original name
       const newName = crypto.randomBytes(16).toString("hex");
-      return `${currentDate.getFullYear()}/${
+      return `${currentDate.getFullYear()}-${
         currentDate.getMonth() + 1
-      }/${currentDate.getDate()}/${newName}${ext}`;
+      }-${currentDate.getDate()}/${newName}${ext}`;
     },
   });
 

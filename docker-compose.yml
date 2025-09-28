@@ -1,0 +1,46 @@
+services:
+  zombieland-upload-db:
+    image: postgres:latest
+    container_name: zombieland-upload-db
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - zombieland-upload:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  zombieland-upload-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./src:/app/src
+    container_name: zombieland-upload-api
+    ports:
+      - "${PORT}:3000"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=${DATABASE_URL_DOCKER}
+      - PORT=3000
+    depends_on:
+      zombieland-upload-db:
+        condition: service_healthy
+    restart: unless-stopped
+  zombieland-upload-adminer:
+    image: adminer:latest
+    container_name: zombieland-upload-adminer
+    restart: always
+    ports:
+      - "8084:8080"
+    depends_on:
+      zombieland-upload-db:
+        condition: service_healthy
+
+volumes:
+  zombieland-upload:
